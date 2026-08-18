@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Pearson Regression Calculator</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>📈 Pearson Regression & Correlation</h1>
+        <p>
+          Analyze relationship strength and render regression lines between two
+          datasets without external dependencies.
+        </p>
+      </header>
+
+      <div class="main-layout">
+        <section class="panel input-panel">
+          <h2>1. Observations Entry</h2>
+
+          <form
+            id="dataForm"
+            onsubmit="return false;"
+          >
+            <div class="input-row">
+              <div class="field-group">
+                <label for="xInput">X Value:</label>
+                <input
+                  type="text"
+                  id="xInput"
+                  placeholder="e.g. 25.5"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="yInput">Y Value:</label>
+                <input
+                  type="text"
+                  id="yInput"
+                  placeholder="e.g. 110.2"
+                />
+              </div>
+            </div>
+
+            <p
+              id="errorMessage"
+              class="error-msg hidden"
+            ></p>
+
+            <div class="button-group">
+              <button
+                type="button"
+                id="addBtn"
+                class="btn btn-secondary"
+              >
+                + Add Pair
+              </button>
+              <button
+                type="button"
+                id="calcBtn"
+                class="btn btn-primary"
+                disabled
+              >
+                ⚡ Calculate
+              </button>
+            </div>
+          </form>
+
+          <div class="file-upload-box">
+            <label
+              for="csvFileInput"
+              class="file-label"
+              >📁 Upload CSV Data File (X, Y)</label
+            >
+            <input
+              type="file"
+              id="csvFileInput"
+              accept=".csv, .txt"
+            />
+          </div>
+
+          <div class="table-container">
+            <div class="table-header">
+              <h3>Observation Data Points (<span id="pairCount">0</span>)</h3>
+              <button
+                type="button"
+                id="clearBtn"
+                class="btn-text"
+              >
+                Clear All
+              </button>
+            </div>
+            <table id="dataTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>X</th>
+                  <th>Y</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel results-panel">
+          <h2>2. Analysis & Scatter Plot</h2>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-title">Mean (x&#772;)</span>
+              <span
+                class="stat-value"
+                id="meanX"
+                >-</span
+              >
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Mean (y&#772;)</span>
+              <span
+                class="stat-value"
+                id="meanY"
+                >-</span
+              >
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Std Dev (s<sub>x</sub>)</span>
+              <span
+                class="stat-value"
+                id="stdDevX"
+                >-</span
+              >
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Std Dev (s<sub>y</sub>)</span>
+              <span
+                class="stat-value"
+                id="stdDevY"
+                >-</span
+              >
+            </div>
+          </div>
+
+          <div class="correlation-card">
+            <div class="correlation-header">
+              <span>Pearson Correlation (r)</span>
+              <strong id="rValue">-</strong>
+            </div>
+            <div
+              class="correlation-interpretation"
+              id="rInterpretation"
+            >
+              Add at least 2 data points and click Calculate to view results.
+            </div>
+            <div
+              class="regression-eq"
+              id="regressionEq"
+            >
+              Equation: y = mx + b
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas
+              id="scatterCanvas"
+              width="500"
+              height="350"
+            ></canvas>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

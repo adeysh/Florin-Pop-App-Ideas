@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>JavaScript Validation With Regex</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="form-header">
+        <div class="header-icon">🔒</div>
+        <h1>Regex Form Validation</h1>
+        <p class="subtitle">
+          Complete the fields below according to the regex rules
+        </p>
+      </header>
+
+      <form
+        id="signupForm"
+        class="validation-form"
+        novalidate
+      >
+        <div
+          class="form-group"
+          id="group-username"
+        >
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="e.g. JohnDoe"
+              autocomplete="off"
+              required
+            />
+            <span
+              class="status-icon"
+              aria-hidden="true"
+            ></span>
+          </div>
+          <small class="hint"
+            >Letters only, no spaces allowed (A-Z, a-z).</small
+          >
+          <div
+            class="error-message"
+            id="error-username"
+          >
+            Username must contain letters only with no spaces.
+          </div>
+        </div>
+
+        <div
+          class="form-group"
+          id="group-email"
+        >
+          <label for="email">Gmail Address</label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g. user@gmail.com"
+              autocomplete="off"
+              required
+            />
+            <span
+              class="status-icon"
+              aria-hidden="true"
+            ></span>
+          </div>
+          <small class="hint"
+            >Must be a valid Gmail address (@gmail.com).</small
+          >
+          <div
+            class="error-message"
+            id="error-email"
+          >
+            Must be a valid Gmail address ending in @gmail.com.
+          </div>
+        </div>
+
+        <div
+          class="form-group"
+          id="group-password"
+        >
+          <label for="password">Complex Password</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter complex password..."
+              autocomplete="off"
+              required
+            />
+            <button
+              type="button"
+              id="togglePasswordBtn"
+              class="btn-toggle-pass"
+              aria-label="Toggle password visibility"
+            >
+              👁️
+            </button>
+            <span
+              class="status-icon"
+              aria-hidden="true"
+            ></span>
+          </div>
+
+          <div class="password-requirements">
+            <p class="req-title">
+              Password must contain in any order (13 characters total):
+            </p>
+            <ul class="req-list">
+              <li
+                id="req-capitals"
+                class="invalid"
+              >
+                ❌ Exactly 5 Capital Letters (A-Z)
+              </li>
+              <li
+                id="req-hyphens"
+                class="invalid"
+              >
+                ❌ Exactly 2 Hyphens (-)
+              </li>
+              <li
+                id="req-symbols"
+                class="invalid"
+              >
+                ❌ Exactly 6 Special Symbols (e.g. !@#$%^&*)
+              </li>
+              <li
+                id="req-length"
+                class="invalid"
+              >
+                ❌ Total length of exactly 13 characters
+              </li>
+            </ul>
+          </div>
+          <div
+            class="error-message"
+            id="error-password"
+          >
+            Password does not meet all criteria.
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="btn-submit"
+          disabled
+        >
+          Submit Registration
+        </button>
+
+        <div
+          id="formSuccessAlert"
+          class="alert alert-success hidden"
+        >
+          🎉 Form submitted successfully! All entries passed Regex validation.
+        </div>
+      </form>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

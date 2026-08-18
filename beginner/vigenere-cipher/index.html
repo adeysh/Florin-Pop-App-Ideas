@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Vigenère Cipher App</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="card">
+      <header class="card-header">
+        <span class="icon">🔐</span>
+        <h1>Vigenère Cipher</h1>
+        <p>Classical polyalphabetic substitution encryption algorithm.</p>
+      </header>
+
+      <div class="form-group">
+        <label for="plainText">Plain Text Message</label>
+        <textarea
+          id="plainText"
+          rows="3"
+          placeholder="Enter message to encrypt..."
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="cipherKey">Secret Encryption Key</label>
+        <input
+          type="text"
+          id="cipherKey"
+          placeholder="e.g. KEY, SECRET, LEMON"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="controls-row">
+        <button
+          id="encryptBtn"
+          class="btn btn-encrypt"
+        >
+          Encrypt
+        </button>
+        <button
+          id="decryptBtn"
+          class="btn btn-decrypt"
+          disabled
+        >
+          Decrypt
+        </button>
+        <button
+          id="compareBtn"
+          class="btn btn-compare"
+          disabled
+        >
+          Compare
+        </button>
+      </div>
+
+      <div class="form-group margin-top">
+        <label for="resultText">Output Result (Encrypted / Decrypted)</label>
+        <textarea
+          id="resultText"
+          rows="3"
+          readonly
+          placeholder="Result will appear here..."
+        ></textarea>
+      </div>
+
+      <div
+        id="statusBanner"
+        class="status-banner hidden"
+        role="alert"
+      ></div>
+
+      <details class="qa-accordion">
+        <summary>🧠 Security Q&A & Analysis</summary>
+        <div class="qa-content">
+          <p>
+            <strong
+              >Q: Would you trust financial info with Vigenère Cipher?</strong
+            ><br />
+            No. Vigenère is vulnerable to frequency analysis once the key length
+            is identified.
+          </p>
+
+          <p>
+            <strong>Q: How do you detect a Vigenère encrypted message?</strong
+            ><br />
+            By measuring the Index of Coincidence (IC) of the ciphertext.
+            Plaintext has an IC around 0.067, whereas random ciphertext is
+            ~0.038.
+          </p>
+
+          <p>
+            <strong>Q: How to crack it?</strong><br />
+            Use the Kasiski examination or Friedman test to find key length,
+            then split the ciphertext into $N$ Caesar ciphers and solve each
+            using letter frequency analysis.
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

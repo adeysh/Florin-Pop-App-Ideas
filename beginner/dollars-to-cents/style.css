@@ -1,0 +1,279 @@
+/* --- Global Styles Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background-color: #0b0f19;
+  color: #f3f4f6;
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+}
+
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #fbbf24; /* Warm Gold tone */
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  color: #9ca3af;
+  margin-top: 0.5rem;
+}
+
+/* --- Layout Grid --- */
+.converter-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.card {
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #1f2937;
+}
+
+/* --- Form Elements --- */
+.input-container {
+  display: flex;
+  align-items: center;
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 0.25rem 1rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.input-container:focus-within {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.15);
+}
+
+.currency-symbol {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #9ca3af;
+  margin-right: 0.5rem;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#dollarInput {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.hint {
+  display: block;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-calculate {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background-color: #fbbf24;
+  color: #111827;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-calculate:hover {
+  background-color: #f59e0b;
+}
+
+/* --- Error Messaging UI --- */
+.error-box {
+  margin-top: 1.5rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Results / Cash Drawer Visualizer --- */
+.total-cents-display {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  border: 1px dashed #374151;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.cents-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.cents-value-wrapper {
+  display: inline-flex;
+  align-items: baseline;
+  color: #34d399; /* Vibrant Green total cash */
+}
+
+#totalCents {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.cents-suffix {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+
+/* --- Coin Grid Elements --- */
+.coin-drawer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.coin-slot {
+  display: flex;
+  align-items: center;
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 1rem;
+  gap: 1rem;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.coin-slot:hover {
+  transform: translateY(-2px);
+  border-color: #4b5563;
+}
+
+.coin-graphic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+/* Distinct metal styling for coins based on physical prototypes */
+.quarter .coin-graphic {
+  background: radial-gradient(circle, #e5e7eb 0%, #9ca3af 100%);
+  color: #374151;
+  border: 2px dashed #d1d5db;
+}
+
+.dime .coin-graphic {
+  background: radial-gradient(circle, #f3f4f6 0%, #cbd5e1 100%);
+  color: #475569;
+  border: 1.5px dashed #e2e8f0;
+  width: 42px; /* Dimes are slightly smaller */
+  height: 42px;
+}
+
+.nickel .coin-graphic {
+  background: radial-gradient(circle, #9ca3af 0%, #6b7280 100%);
+  color: #f3f4f6;
+  border: 2px solid #9ca3af;
+}
+
+.penny .coin-graphic {
+  background: radial-gradient(
+    circle,
+    #b45309 0%,
+    #78350f 100%
+  ); /* Copper Penny */
+  color: #fef3c7;
+  border: 2px solid #d97706;
+}
+
+.coin-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.coin-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.coin-count {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .converter-layout {
+    grid-template-columns: 1fr;
+  }
+}

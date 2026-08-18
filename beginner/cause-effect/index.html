@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>CauseEffect Directory</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>👥 People Directory</h1>
+        <p>
+          Click on any individual in the summary pane to view their detailed
+          profile records.
+        </p>
+      </header>
+
+      <main class="dashboard-layout">
+        <aside class="summary-pane">
+          <h2>Profiles</h2>
+          <ul
+            id="peopleList"
+            class="people-list"
+          ></ul>
+        </aside>
+
+        <section class="details-pane">
+          <h2>Detailed Information</h2>
+          <div
+            id="detailsTarget"
+            class="details-card empty-state"
+          >
+            <div class="placeholder-icon">🔍</div>
+            <p>
+              Select a person from the pane on the left to review complete data
+              logs.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

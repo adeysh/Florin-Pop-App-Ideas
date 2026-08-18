@@ -1,0 +1,291 @@
+:root {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --radius: 16px;
+  --speed: 0.6s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Card Container */
+.slider-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 800px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.card-header h1 {
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  font-weight: 700;
+}
+
+.card-header p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: 0.25rem;
+}
+
+/* Toolbar Controls */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.mode-toggle select {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn-tool {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-tool:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Carousel Viewport */
+.carousel-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  perspective: 1000px; /* Essential for 3D effects */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Slide Setup */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--speed) cubic-bezier(0.4, 0, 0.2, 1),
+    opacity var(--speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+}
+
+/* --- TRANSITION MODES --- */
+
+/* 1. Slide Mode */
+.carousel-track.mode-slide .slide.prev-slide {
+  transform: translate3d(-100%, 0, 0);
+  opacity: 0;
+}
+.carousel-track.mode-slide .slide.next-slide {
+  transform: translate3d(100%, 0, 0);
+  opacity: 0;
+}
+
+/* 2. Fade Mode */
+.carousel-track.mode-fade .slide {
+  transform: none !important;
+}
+
+/* 3. 3D Perspective Mode */
+.carousel-track.mode-cube3d .slide.prev-slide {
+  transform: translate3d(-80%, 0, -250px) rotateY(45deg);
+  opacity: 0;
+}
+.carousel-track.mode-cube3d .slide.next-slide {
+  transform: translate3d(80%, 0, -250px) rotateY(-45deg);
+  opacity: 0;
+}
+
+/* Text Captions Overlay */
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 1.25rem 1rem;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.4) 70%,
+    transparent 100%
+  );
+  color: #fff;
+  transform: translateY(20px);
+  opacity: 0;
+  transition:
+    transform 0.4s ease 0.2s,
+    opacity 0.4s ease 0.2s;
+}
+
+.slide.active .slide-caption {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.slide-caption h2 {
+  font-size: clamp(1rem, 3.5vw, 1.4rem);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.slide-caption p {
+  font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+  color: #cbd5e1;
+}
+
+/* Navigation Arrows */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn {
+  left: 12px;
+}
+.next-btn {
+  right: 12px;
+}
+
+/* Dots Navigation */
+.dots-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background-color: var(--primary);
+  width: 24px;
+  border-radius: 12px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  .slider-card {
+    padding: 1rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>TrueOrFalse - JS Expression Evaluator</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="card">
+      <header class="card-header">
+        <span class="icon">🔍</span>
+        <h1>TrueOrFalse</h1>
+        <p>
+          Test JavaScript conditional operators, type coercion, and truthiness
+          without <code>eval()</code>.
+        </p>
+      </header>
+
+      <form id="evaluatorForm">
+        <div class="expression-grid">
+          <div class="operand-group">
+            <label for="val1">Value 1</label>
+            <input
+              type="text"
+              id="val1"
+              placeholder='e.g. "0", "false", 123'
+              value="0"
+              autocomplete="off"
+            />
+
+            <label
+              for="type1"
+              class="sub-label"
+              >Type:</label
+            >
+            <select id="type1">
+              <option value="string">String</option>
+              <option value="number">Number</option>
+              <option value="boolean">Boolean</option>
+              <option value="null">null</option>
+              <option value="undefined">undefined</option>
+              <option value="json">Object / Array (JSON)</option>
+              <option
+                value="auto"
+                selected
+              >
+                Auto-infer
+              </option>
+            </select>
+          </div>
+
+          <div class="operator-group">
+            <label for="operator">Operator</label>
+            <select id="operator">
+              <option value="===">=== (Strict Equal)</option>
+              <option
+                value="=="
+                selected
+              >
+                == (Loose Equal)
+              </option>
+              <option value="!==">!== (Strict Not Equal)</option>
+              <option value="!=">!= (Loose Not Equal)</option>
+              <option value=">">&gt; (Greater Than)</option>
+              <option value=">=">&gt;= (Greater or Equal)</option>
+              <option value="<">&lt; (Less Than)</option>
+              <option value="<=">&lt;= (Less or Equal)</option>
+            </select>
+          </div>
+
+          <div class="operand-group">
+            <label for="val2">Value 2</label>
+            <input
+              type="text"
+              id="val2"
+              placeholder='e.g. "", "0", false'
+              value="false"
+              autocomplete="off"
+            />
+
+            <label
+              for="type2"
+              class="sub-label"
+              >Type:</label
+            >
+            <select id="type2">
+              <option value="string">String</option>
+              <option value="number">Number</option>
+              <option
+                value="boolean"
+                selected
+              >
+                Boolean
+              </option>
+              <option value="null">null</option>
+              <option value="undefined">undefined</option>
+              <option value="json">Object / Array (JSON)</option>
+              <option value="auto">Auto-infer</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="evaluateBtn"
+          class="btn-evaluate"
+        >
+          Evaluate Expression
+        </button>
+
+        <div class="presets">
+          <span class="presets-title">Presets:</span>
+          <button
+            type="button"
+            class="preset-btn"
+            data-v1="0"
+            data-t1="number"
+            data-op="=="
+            data-v2="false"
+            data-t2="boolean"
+          >
+            <code>0 == false</code>
+          </button>
+          <button
+            type="button"
+            class="preset-btn"
+            data-v1=""
+            data-t1="string"
+            data-op="=="
+            data-v2="false"
+            data-t2="boolean"
+          >
+            <code>"" == false</code>
+          </button>
+          <button
+            type="button"
+            class="preset-btn"
+            data-v1="null"
+            data-t1="null"
+            data-op="=="
+            data-v2="undefined"
+            data-t2="undefined"
+          >
+            <code>null == undefined</code>
+          </button>
+          <button
+            type="button"
+            class="preset-btn"
+            data-v1="[]"
+            data-t1="json"
+            data-op="=="
+            data-v2="![]"
+            data-t2="boolean"
+          >
+            <code>[] == ![]</code>
+          </button>
+        </div>
+
+        <div
+          id="warningBox"
+          class="warning-box hidden"
+          role="alert"
+        ></div>
+
+        <div
+          class="result-container"
+          id="resultContainer"
+        >
+          <span class="result-label">Result:</span>
+          <div
+            id="resultBadge"
+            class="result-badge true"
+          >
+            TRUE
+          </div>
+        </div>
+
+        <div class="breakdown-card">
+          <h3>Evaluated Expression</h3>
+          <p
+            class="expression-preview"
+            id="expressionPreview"
+          >
+            <code>0 == false</code>
+          </p>
+          <div
+            class="type-summary"
+            id="typeSummary"
+          >
+            <span>Val 1: <code>number (0)</code></span> |
+            <span>Val 2: <code>boolean (false)</code></span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

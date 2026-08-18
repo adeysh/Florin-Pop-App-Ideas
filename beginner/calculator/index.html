@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Calculator</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="calculator-grid">
+      <div class="output">
+        <div
+          id="display"
+          class="current-operand"
+        >
+          0
+        </div>
+      </div>
+
+      <button
+        data-action="clear-all"
+        class="btn-control"
+      >
+        AC
+      </button>
+      <button
+        data-action="clear"
+        class="btn-control"
+      >
+        C
+      </button>
+      <button
+        data-action="sign"
+        class="btn-control"
+      >
+        +/-
+      </button>
+      <button
+        data-action="operation"
+        class="btn-operator"
+      >
+        /
+      </button>
+
+      <button data-action="number">7</button>
+      <button data-action="number">8</button>
+      <button data-action="number">9</button>
+      <button
+        data-action="operation"
+        class="btn-operator"
+      >
+        *
+      </button>
+
+      <button data-action="number">4</button>
+      <button data-action="number">5</button>
+      <button data-action="number">6</button>
+      <button
+        data-action="operation"
+        class="btn-operator"
+      >
+        -
+      </button>
+
+      <button data-action="number">1</button>
+      <button data-action="number">2</button>
+      <button data-action="number">3</button>
+      <button
+        data-action="operation"
+        class="btn-operator"
+      >
+        +
+      </button>
+
+      <button
+        data-action="number"
+        class="span-two"
+      >
+        0
+      </button>
+      <button data-action="number">.</button>
+      <button
+        data-action="compute"
+        class="btn-operator"
+      >
+        =
+      </button>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

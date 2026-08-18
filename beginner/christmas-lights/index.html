@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Mesmerizing Christmas Lights</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎄 Christmas Lights Display</h1>
+      </header>
+
+      <div class="main-layout">
+        <aside class="controls-panel">
+          <div class="control-group">
+            <h3>Global Settings</h3>
+            <button
+              id="toggleBtn"
+              class="play-btn"
+            >
+              Start Animation
+            </button>
+
+            <label
+              >Number of Rows (1-7):
+              <input
+                type="number"
+                id="rowCountInput"
+                min="1"
+                max="7"
+                value="3"
+              />
+            </label>
+
+            <label
+              >Interval Speed (ms):
+              <input
+                type="range"
+                id="speedInput"
+                min="100"
+                max="2000"
+                step="50"
+                value="500"
+              />
+              <span id="speedVal">500ms</span>
+            </label>
+
+            <label
+              >Glow Intensity:
+              <input
+                type="range"
+                id="intensityInput"
+                min="10"
+                max="50"
+                value="30"
+              />
+              <span id="intensityVal">30px</span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <h3>Customize Light Positions</h3>
+            <div
+              id="individualControls"
+              class="individual-controls-grid"
+            ></div>
+          </div>
+        </aside>
+
+        <main class="stage">
+          <div
+            id="lightsDisplay"
+            class="lights-container"
+          ></div>
+        </main>
+      </div>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

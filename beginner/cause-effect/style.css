@@ -1,0 +1,185 @@
+/* --- Global Resets & Theme Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background-color: #0f172a; /* Deep elegant navy/slate */
+  color: #f8fafc;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+/* --- Layout Grid (Master-Detail Pattern) --- */
+.dashboard-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+/* --- Summary List View --- */
+.summary-pane {
+  flex: 1;
+  min-width: 280px;
+  background-color: #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.summary-pane h2,
+.details-pane h2 {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 0.5rem;
+}
+
+.people-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.person-item {
+  padding: 1rem 1.25rem;
+  background-color: #111827;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #cbd5e1;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+/* Bonus: Hover Effect Styling */
+.person-item:hover {
+  background-color: #334155;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Bonus: Clicked/Selected Effect Styling */
+.person-item.selected {
+  background-color: #0284c7; /* Vibrant active ocean tint */
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+  transform: translateX(6px);
+}
+
+/* --- Details Dynamic Target Block --- */
+.details-pane {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.details-card {
+  background-color: #1e293b;
+  border-radius: 12px;
+  padding: 2.5rem;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Details Grid Structure */
+.info-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 1rem;
+}
+
+.info-header h3 {
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.info-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.info-value {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+/* Empty Placeholder States */
+.details-card.empty-state {
+  align-items: center;
+  text-align: center;
+  color: #64748b;
+}
+
+.placeholder-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* --- Responsive Framework Breaks --- */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  .summary-pane {
+    min-width: 100%;
+  }
+}

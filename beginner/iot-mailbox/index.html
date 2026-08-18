@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>IOT Mailbox Simulator</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="header-icon">📬</div>
+        <h1>IoT Mailbox Simulator</h1>
+        <p class="subtitle">
+          Real-time light sensor monitoring & notification system
+        </p>
+      </header>
+
+      <section class="card control-panel">
+        <h2>⚙️ Control Panel</h2>
+
+        <div class="control-grid">
+          <div class="form-group">
+            <label for="intervalInput">Monitoring Interval (ms)</label>
+            <input
+              type="number"
+              id="intervalInput"
+              value="500"
+              min="100"
+              max="10000"
+              step="100"
+            />
+          </div>
+
+          <div class="button-group">
+            <button
+              id="btnStart"
+              class="btn btn-primary"
+            >
+              Start Monitoring
+            </button>
+            <button
+              id="btnStop"
+              class="btn btn-danger"
+              disabled
+            >
+              Stop Monitoring
+            </button>
+            <button
+              id="btnReset"
+              class="btn btn-secondary"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-two-columns">
+        <section class="card status-card">
+          <h2>📫 Mailbox Status</h2>
+          <div
+            id="mailboxGraphic"
+            class="mailbox-visual closed"
+          >
+            <span
+              id="mailboxIcon"
+              class="mb-icon"
+              >📪</span
+            >
+            <span
+              id="doorStateBadge"
+              class="badge badge-closed"
+              >Door Closed</span
+            >
+          </div>
+          <div class="light-reading">
+            <span class="reading-label">Current Light Level:</span>
+            <span
+              id="lightLevelDisplay"
+              class="reading-value"
+              >0.00</span
+            >
+          </div>
+        </section>
+
+        <section class="card notification-card">
+          <h2>🔔 Notifications</h2>
+          <div
+            id="notificationPanel"
+            class="notification-list"
+          >
+            <div class="notification-item info">
+              <span class="notif-time">System</span>
+              <p>
+                Click "Start Monitoring" to begin receiving state updates from
+                the mailbox sensor.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card log-card">
+        <div class="log-header">
+          <h2>📜 Execution Log</h2>
+          <button
+            id="btnClearLogs"
+            class="btn btn-sm btn-outline"
+          >
+            Clear Log
+          </button>
+        </div>
+        <div
+          id="logPanel"
+          class="log-panel"
+          role="region"
+          aria-live="polite"
+        >
+          <div class="log-entry system">
+            [SYSTEM] Ready. Waiting for user action...
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

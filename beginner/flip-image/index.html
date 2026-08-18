@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>FlipImage Dashboard Studio</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="studio-container">
+      <header class="studio-header">
+        <h1>🖼️ FlipImage Transformation Studio</h1>
+        <p>Interactive 2x2 Matrix Coordinate Translation Workspace</p>
+      </header>
+
+      <section class="control-panel">
+        <div class="input-group">
+          <input
+            type="url"
+            id="imageUrlInput"
+            placeholder="Paste custom image URL destination here..."
+            value="https://picsum.photos/id/1062/600/600"
+          />
+          <button
+            id="btnDisplay"
+            class="btn-display"
+          >
+            Display Image
+          </button>
+        </div>
+        <div
+          id="errorMessage"
+          class="error-banner hidden"
+        >
+          ⚠️ Failed to resolve image asset pipeline. Verify URL host routing
+          boundaries.
+        </div>
+      </section>
+
+      <main
+        class="matrix-grid"
+        id="matrixGrid"
+      ></main>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

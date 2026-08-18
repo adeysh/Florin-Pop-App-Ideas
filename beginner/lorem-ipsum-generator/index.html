@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Lorem Ipsum Generator</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <div class="header-icon">📄</div>
+        <h1>Lorem Ipsum Generator</h1>
+        <p class="subtitle">
+          Create custom placeholder text for your design and web projects
+        </p>
+      </header>
+
+      <main class="generator-card">
+        <form
+          id="generatorForm"
+          class="options-form"
+          onsubmit="return false;"
+        >
+          <div class="input-group">
+            <label for="paragraphCount">Paragraphs:</label>
+            <input
+              type="number"
+              id="paragraphCount"
+              name="paragraphCount"
+              min="1"
+              max="50"
+              value="3"
+              required
+            />
+          </div>
+
+          <div class="checkbox-group">
+            <label
+              for="startWithLorem"
+              class="checkbox-label"
+            >
+              <input
+                type="checkbox"
+                id="startWithLorem"
+                checked
+              />
+              <span>Start with "Lorem ipsum..."</span>
+            </label>
+          </div>
+
+          <button
+            type="button"
+            id="generateBtn"
+            class="btn btn-primary"
+          >
+            ⚡ Generate Text
+          </button>
+        </form>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-label">Paragraphs</span>
+            <span
+              class="stat-value"
+              id="statParagraphs"
+              >0</span
+            >
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Words</span>
+            <span
+              class="stat-value"
+              id="statWords"
+              >0</span
+            >
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Characters</span>
+            <span
+              class="stat-value"
+              id="statChars"
+              >0</span
+            >
+          </div>
+        </div>
+
+        <div class="output-header">
+          <span class="output-title">Generated Copy</span>
+          <button
+            type="button"
+            id="copyBtn"
+            class="btn btn-secondary"
+          >
+            📋 Copy to Clipboard
+          </button>
+        </div>
+
+        <div
+          id="outputArea"
+          class="output-area"
+          tabindex="0"
+          aria-live="polite"
+        ></div>
+      </main>
+
+      <div
+        id="toast"
+        class="toast hidden"
+      >
+        Copied to clipboard!
+      </div>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

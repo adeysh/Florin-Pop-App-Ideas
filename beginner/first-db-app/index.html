@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Your First DB App Terminal</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="terminal-container">
+      <header class="terminal-header">
+        <h1>🗄️ IndexedDB Client Workspace</h1>
+        <p>Session-persistent transactional storage terminal engine.</p>
+      </header>
+
+      <section class="panel notification-panel">
+        <div class="panel-header">System Status Notification</div>
+        <div
+          id="notificationBanner"
+          class="banner-content status-idle"
+        >
+          System Standby - Awaiting Operations...
+        </div>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="panel-header">Control Console Infrastructure</div>
+        <div class="button-group">
+          <button
+            id="btnLoad"
+            class="btn btn-load"
+          >
+            Load DB
+          </button>
+          <button
+            id="btnQuery"
+            class="btn btn-query"
+          >
+            Query DB
+          </button>
+          <button
+            id="btnClear"
+            class="btn btn-clear"
+          >
+            Clear DB
+          </button>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel log-panel">
+          <div class="panel-header">System Operations Execution Log</div>
+          <div
+            id="executionLogger"
+            class="console-log-stream"
+          ></div>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-header">Query Record Output Viewer</div>
+          <div
+            id="queryViewer"
+            class="table-scroll-wrapper"
+          >
+            <div class="empty-state">
+              No database records currently rendered in view. Run query
+              validation trace.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

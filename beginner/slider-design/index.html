@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Image Slider & 3D Carousel</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="slider-card">
+      <header class="card-header">
+        <h1>🖼️ Image Carousel</h1>
+        <p>Interactive slider with autoplay, text overlays, and 3D effects.</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="mode-toggle">
+          <label for="effectSelect">Transition Effect:</label>
+          <select id="effectSelect">
+            <option value="slide">Smooth Slide</option>
+            <option value="fade">Fade</option>
+            <option
+              value="cube3d"
+              selected
+            >
+              3D Perspective
+            </option>
+          </select>
+        </div>
+
+        <div class="autoplay-control">
+          <button
+            id="playPauseBtn"
+            class="btn-tool"
+            title="Pause / Resume Autoplay"
+          >
+            ⏸️ Pause
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="carousel-viewport"
+        id="carouselViewport"
+      >
+        <div
+          class="carousel-track mode-cube3d"
+          id="carouselTrack"
+        >
+          <div class="slide active">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+              alt="Majestic Mountain Lake"
+            />
+            <div class="slide-caption">
+              <h2>Serene Mountain Lake</h2>
+              <p>Explore the tranquil waters surrounded by alpine peaks.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1511447333015-45b65e60f6d5?auto=format&fit=crop&w=1200&q=80"
+              alt="Neon Cyberpunk City"
+            />
+            <div class="slide-caption">
+              <h2>Neon City Nights</h2>
+              <p>Vibrant urban landscapes glowing under midnight lights.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80"
+              alt="Misty Forest Trails"
+            />
+            <div class="slide-caption">
+              <h2>Misty Forest Trails</h2>
+              <p>Disconnect and immerse yourself in untamed woodland beauty.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+              alt="Golden Ocean Sunset"
+            />
+            <div class="slide-caption">
+              <h2>Golden Coastline</h2>
+              <p>Feel the warmth of golden sunsets along pristine beaches.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+              alt="Cosmic Aurora Sky"
+            />
+            <div class="slide-caption">
+              <h2>Aurora Borealis</h2>
+              <p>Witness cosmic light dances across frozen northern skies.</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="prevBtn"
+          class="nav-btn prev-btn"
+          aria-label="Previous Slide"
+        >
+          ❮
+        </button>
+        <button
+          id="nextBtn"
+          class="nav-btn next-btn"
+          aria-label="Next Slide"
+        >
+          ❯
+        </button>
+      </div>
+
+      <div
+        class="dots-container"
+        id="dotsContainer"
+      ></div>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

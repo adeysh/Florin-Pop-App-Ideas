@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>ColorCycle Studio</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>🎨 ColorCycle Lab</h1>
+        <p>
+          Analyze real-time color shifts by adjusting component math increments
+          over time.
+        </p>
+      </header>
+
+      <main class="workspace">
+        <aside class="control-panel">
+          <div class="form-group">
+            <label for="formatSelect">Color Encoding Format</label>
+            <select id="formatSelect">
+              <option value="rgb">RGB (Hex Components)</option>
+              <option value="hsl">HSL (Degrees / Percentages)</option>
+            </select>
+          </div>
+
+          <div id="componentInputsWrapper"></div>
+
+          <div
+            id="validationWarning"
+            class="warning-box hidden"
+          >
+            ⚠️ Please enter valid hexadecimal digits (0-9, A-F) only!
+          </div>
+
+          <div class="form-group">
+            <label for="intervalInput">Cycle Interval Speed (ms)</label>
+            <input
+              type="number"
+              id="intervalInput"
+              min="50"
+              max="5000"
+              value="250"
+            />
+            <small>Updates occur every 250ms by default</small>
+          </div>
+
+          <button
+            id="actionBtn"
+            class="btn btn-start"
+          >
+            Start
+          </button>
+        </aside>
+
+        <section class="display-stage">
+          <div
+            id="colorBox"
+            class="color-preview-box"
+          >
+            <div class="color-details-overlay">
+              <span
+                id="currentColorLabel"
+                class="color-text-code"
+                >#000000</span
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

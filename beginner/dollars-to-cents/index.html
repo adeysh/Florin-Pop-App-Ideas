@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Dollars to Cents Converter</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>💰 Currency Denominator</h1>
+        <p>
+          Convert decimal dollars into the absolute minimum quantity of physical
+          coins.
+        </p>
+      </header>
+
+      <main class="converter-layout">
+        <section class="card control-card">
+          <h2>Enter Amount</h2>
+          <form
+            id="centsForm"
+            novalidate
+          >
+            <div class="input-container">
+              <span class="currency-symbol">$</span>
+              <input
+                type="text"
+                id="dollarInput"
+                placeholder="0.00"
+                autocomplete="off"
+              />
+            </div>
+            <small class="hint"
+              >Input dollar values (e.g., 2.75, 0.58, or 12)</small
+            >
+
+            <button
+              type="submit"
+              class="btn-calculate"
+            >
+              Break Down Change
+            </button>
+          </form>
+
+          <div
+            id="errorConsole"
+            class="error-box hidden"
+          ></div>
+        </section>
+
+        <section class="card results-card">
+          <h2>Optimal Coin Breakdown</h2>
+
+          <div class="total-cents-display">
+            <span class="cents-label">Total Cash Equivalent</span>
+            <div class="cents-value-wrapper">
+              <span id="totalCents">0</span>
+              <span class="cents-suffix">¢</span>
+            </div>
+          </div>
+
+          <div class="coin-drawer">
+            <div class="coin-slot quarter">
+              <div class="coin-graphic">25¢</div>
+              <div class="coin-details">
+                <span class="coin-name">Quarters</span>
+                <span
+                  class="coin-count"
+                  id="quartersCount"
+                  >0</span
+                >
+              </div>
+            </div>
+
+            <div class="coin-slot dime">
+              <div class="coin-graphic">10¢</div>
+              <div class="coin-details">
+                <span class="coin-name">Dimes</span>
+                <span
+                  class="coin-count"
+                  id="dimesCount"
+                  >0</span
+                >
+              </div>
+            </div>
+
+            <div class="coin-slot nickel">
+              <div class="coin-graphic">5¢</div>
+              <div class="coin-details">
+                <span class="coin-name">Nickels</span>
+                <span
+                  class="coin-count"
+                  id="nickelsCount"
+                  >0</span
+                >
+              </div>
+            </div>
+
+            <div class="coin-slot penny">
+              <div class="coin-graphic">1¢</div>
+              <div class="coin-details">
+                <span class="coin-name">Pennies</span>
+                <span
+                  class="coin-count"
+                  id="penniesCount"
+                  >0</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

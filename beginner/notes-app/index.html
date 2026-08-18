@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Markdown Notes App</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="header-title">
+          <span class="icon">📝</span>
+          <h1>Markdown Notes</h1>
+        </div>
+        <div class="header-actions">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search notes..."
+            aria-label="Search notes"
+          />
+          <button
+            id="newNoteBtn"
+            class="btn btn-primary"
+          >
+            + New Note
+          </button>
+        </div>
+      </header>
+
+      <main class="notes-wrapper">
+        <div
+          id="notesGrid"
+          class="notes-grid"
+        ></div>
+
+        <div
+          id="emptyState"
+          class="empty-state hidden"
+        >
+          <p class="empty-icon">📂</p>
+          <h2>No notes found</h2>
+          <p>Click "New Note" above to start creating your first note.</p>
+        </div>
+      </main>
+    </div>
+
+    <div
+      id="editorModal"
+      class="modal-overlay hidden"
+    >
+      <div class="modal-content">
+        <header class="modal-header">
+          <input
+            type="text"
+            id="noteTitleInput"
+            placeholder="Note Title..."
+            maxlength="80"
+          />
+          <div class="editor-tabs">
+            <button
+              id="tabWrite"
+              class="tab-btn active"
+            >
+              Write (Markdown)
+            </button>
+
+            <button
+              id="tabPreview"
+              class="tab-btn"
+            >
+              Preview
+            </button>
+          </div>
+        </header>
+
+        <div class="modal-body">
+          <textarea
+            id="noteContentInput"
+            placeholder="Type your markdown note here..."
+          ></textarea>
+
+          <div
+            id="markdownPreview"
+            class="markdown-body hidden"
+          ></div>
+        </div>
+
+        <footer class="modal-footer">
+          <span
+            id="noteTimestamp"
+            class="timestamp-info"
+          ></span>
+          <div class="footer-buttons">
+            <button
+              id="cancelNoteBtn"
+              class="btn btn-secondary"
+            >
+              Cancel
+            </button>
+            <button
+              id="saveNoteBtn"
+              class="btn btn-primary"
+            >
+              Save Note
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

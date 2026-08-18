@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>JSON ↔ CSV Converter</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="header-icon">🔄</div>
+        <h1>JSON ↔ CSV Converter</h1>
+        <p class="subtitle">
+          Convert flat JSON data to CSV spreadsheets and vice versa
+        </p>
+      </header>
+
+      <div
+        id="alertBanner"
+        class="alert hidden"
+        role="alert"
+      ></div>
+
+      <main class="converter-grid">
+        <section class="card editor-card">
+          <div class="card-header">
+            <h2>📄 JSON Data</h2>
+            <div class="file-actions">
+              <label
+                for="jsonFileInput"
+                class="btn btn-sm btn-outline"
+                title="Open JSON File"
+              >
+                📂 Open File
+              </label>
+              <input
+                type="file"
+                id="jsonFileInput"
+                accept=".json,application/json"
+                class="file-input-hidden"
+              />
+            </div>
+          </div>
+
+          <textarea
+            id="jsonInput"
+            placeholder='[&#10;  { "name": "John", "age": 30, "city": "New York" },&#10;  { "name": "Jane", "age": 25, "city": "London" }&#10;]'
+            spellcheck="false"
+          ></textarea>
+        </section>
+
+        <section class="card editor-card">
+          <div class="card-header">
+            <h2>📊 CSV Data</h2>
+            <div class="file-actions">
+              <button
+                id="btnSaveCsv"
+                class="btn btn-sm btn-outline"
+              >
+                💾 Save CSV
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="csvOutput"
+            placeholder='name,age,city&#10;"John",30,"New York"&#10;"Jane",25,"London"'
+            spellcheck="false"
+          ></textarea>
+        </section>
+      </main>
+
+      <section class="card control-bar">
+        <div class="control-actions">
+          <button
+            id="btnConvertJsonToCsv"
+            class="btn btn-primary"
+          >
+            Convert JSON ➔ CSV
+          </button>
+          <button
+            id="btnConvertCsvToJson"
+            class="btn btn-secondary"
+          >
+            Convert CSV ➔ JSON
+          </button>
+          <button
+            id="btnClear"
+            class="btn btn-danger"
+          >
+            Clear All
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

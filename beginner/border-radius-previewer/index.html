@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Border-Radius Previewer</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Border-Radius Previewer</h1>
+
+      <div class="preview-container">
+        <div
+          id="previewBox"
+          class="preview-box"
+        ></div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <h3>X-Axis (Horizontal)</h3>
+          <label
+            >Top-Left:
+            <input
+              type="range"
+              id="tlx"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="tlx-val">50%</span></label
+          >
+          <label
+            >Top-Right:
+            <input
+              type="range"
+              id="trx"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="trx-val">50%</span></label
+          >
+          <label
+            >Bottom-Right:
+            <input
+              type="range"
+              id="brx"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="brx-val">50%</span></label
+          >
+          <label
+            >Bottom-Left:
+            <input
+              type="range"
+              id="blx"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="blx-val">50%</span></label
+          >
+        </div>
+
+        <div class="control-group">
+          <h3>Y-Axis (Vertical)</h3>
+          <label
+            >Top-Left:
+            <input
+              type="range"
+              id="tly"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="tly-val">50%</span></label
+          >
+          <label
+            >Top-Right:
+            <input
+              type="range"
+              id="try"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="try-val">50%</span></label
+          >
+          <label
+            >Bottom-Right:
+            <input
+              type="range"
+              id="bry"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="bry-val">50%</span></label
+          >
+          <label
+            >Bottom-Left:
+            <input
+              type="range"
+              id="bly"
+              min="0"
+              max="100"
+              value="50"
+            />
+            <span id="bly-val">50%</span></label
+          >
+        </div>
+      </div>
+
+      <div class="output-group">
+        <input
+          title="output"
+          type="text"
+          id="cssOutput"
+          readonly
+        />
+        <button id="copyBtn">Copy CSS</button>
+      </div>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

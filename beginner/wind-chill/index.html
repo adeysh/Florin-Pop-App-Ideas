@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Windchill Calculator</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="card">
+      <header class="card-header">
+        <span class="icon">🥶</span>
+        <h1>Windchill Calculator</h1>
+        <p>
+          Determine perceived temperature based on actual temperature and wind
+          speed.
+        </p>
+      </header>
+
+      <!-- Measurement System Switcher -->
+      <div class="unit-toggle-group">
+        <button
+          type="button"
+          id="unitMetricBtn"
+          class="unit-btn active"
+          data-unit="metric"
+        >
+          Metric (°C, km/h)
+        </button>
+        <button
+          type="button"
+          id="unitEnglishBtn"
+          class="unit-btn"
+          data-unit="english"
+        >
+          English (°F, mph)
+        </button>
+      </div>
+
+      <form
+        id="windchillForm"
+        onsubmit="return false;"
+      >
+        <!-- Inputs Grid -->
+        <div class="input-grid">
+          <!-- Air Temperature -->
+          <div class="form-group">
+            <label for="temperatureInput">Actual Temperature</label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                step="0.1"
+                id="temperatureInput"
+                placeholder="e.g. 5"
+                required
+              />
+              <span
+                class="unit-label"
+                id="tempUnitLabel"
+                >°C</span
+              >
+            </div>
+          </div>
+
+          <!-- Wind Speed -->
+          <div class="form-group">
+            <label for="windSpeedInput">Wind Speed</label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                step="0.1"
+                min="0"
+                id="windSpeedInput"
+                placeholder="e.g. 20"
+                required
+              />
+              <span
+                class="unit-label"
+                id="windUnitLabel"
+                >km/h</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button
+          type="button"
+          id="calculateBtn"
+          class="btn btn-calculate"
+        >
+          Calculate Windchill
+        </button>
+
+        <!-- Status & Validation Banner -->
+        <div
+          id="statusBanner"
+          class="status-banner hidden"
+          role="alert"
+        ></div>
+
+        <!-- Result Card -->
+        <div
+          class="result-container"
+          id="resultContainer"
+        >
+          <div class="result-header">Perceived Windchill Temperature</div>
+          <div
+            class="result-value"
+            id="resultValue"
+          >
+            --
+          </div>
+          <div
+            class="result-details"
+            id="resultDetails"
+          >
+            Enter temperature and wind speed above.
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

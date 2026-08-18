@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Roman & Decimal Converter</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="card">
+      <header class="card-header">
+        <span class="icon">🏛️</span>
+        <h1>Roman Numeral Converter</h1>
+        <p>
+          Convert Roman numerals to Base-10 decimals and vice-versa in
+          real-time.
+        </p>
+      </header>
+
+      <div class="reference-grid">
+        <span><b>I</b> = 1</span>
+        <span><b>V</b> = 5</span>
+        <span><b>X</b> = 10</span>
+        <span><b>L</b> = 50</span>
+        <span><b>C</b> = 100</span>
+        <span><b>D</b> = 500</span>
+        <span><b>M</b> = 1000</span>
+      </div>
+
+      <div class="mode-switch">
+        <button
+          id="modeRomanToDec"
+          class="mode-btn active"
+        >
+          Roman ➔ Decimal
+        </button>
+        <button
+          id="modeDecToRoman"
+          class="mode-btn"
+        >
+          Decimal ➔ Roman
+        </button>
+      </div>
+
+      <form
+        id="converterForm"
+        class="converter-form"
+        onsubmit="return false;"
+      >
+        <div class="input-group">
+          <label
+            id="inputLabel"
+            for="primaryInput"
+            >Enter Roman Numeral</label
+          >
+          <input
+            type="text"
+            id="primaryInput"
+            placeholder="e.g. MCMXCIV"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <button
+          type="button"
+          id="convertBtn"
+          class="btn btn-primary"
+        >
+          ⚡ Convert Now
+        </button>
+
+        <div
+          id="errorMsg"
+          class="error-msg hidden"
+        ></div>
+
+        <div class="result-box">
+          <span
+            class="result-label"
+            id="resultLabel"
+            >Decimal Equivalent</span
+          >
+          <div
+            id="resultValue"
+            class="result-value"
+          >
+            --
+          </div>
+          <button
+            type="button"
+            id="copyBtn"
+            class="btn-copy"
+            title="Copy result"
+          >
+            📋 Copy
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

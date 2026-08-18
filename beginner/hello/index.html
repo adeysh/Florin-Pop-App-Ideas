@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Hello - Personalized Greeting App</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-card">
+      <header class="app-header">
+        <div class="logo-icon">👋</div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">
+          Please log in to experience personalized localization.
+        </p>
+      </header>
+
+      <div
+        id="alertMessage"
+        class="alert-banner hidden"
+        role="alert"
+      ></div>
+
+      <form
+        id="loginForm"
+        class="login-form"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="e.g. alex_developer"
+            autocomplete="username"
+          />
+          <span
+            id="usernameError"
+            class="error-text hidden"
+            >Username is required</span
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          <span
+            id="passwordError"
+            class="error-text hidden"
+            >Password is required</span
+          >
+        </div>
+
+        <div class="form-group bonus-group">
+          <label for="langOverride">
+            Language Override
+            <span class="badge-optional">(Bonus: Testing)</span>
+          </label>
+          <input
+            type="text"
+            id="langOverride"
+            placeholder="e.g. fr, es, de, ja, hi, ar"
+            maxlength="5"
+          />
+          <small class="help-text"
+            >Leave blank to automatically detect language via IP
+            geolocation.</small
+          >
+        </div>
+
+        <div class="button-group">
+          <button
+            type="submit"
+            id="btnLogin"
+            class="btn btn-primary"
+          >
+            <span
+              class="btn-spinner hidden"
+              id="loginSpinner"
+            ></span>
+            <span class="btn-text">Login</span>
+          </button>
+          <button
+            type="button"
+            id="btnLogout"
+            class="btn btn-secondary"
+          >
+            Logout
+          </button>
+        </div>
+      </form>
+
+      <section
+        id="geoDetailsPanel"
+        class="geo-panel hidden"
+      >
+        <h3>🌐 Geolocation & Network Info</h3>
+        <div class="geo-grid">
+          <div class="geo-item">
+            <span class="geo-label">IP Address</span>
+            <span
+              id="geoIp"
+              class="geo-value"
+              >-</span
+            >
+          </div>
+          <div class="geo-item">
+            <span class="geo-label">City / Region</span>
+            <span
+              id="geoCityRegion"
+              class="geo-value"
+              >-</span
+            >
+          </div>
+          <div class="geo-item">
+            <span class="geo-label">Country</span>
+            <span
+              id="geoCountry"
+              class="geo-value"
+              >-</span
+            >
+          </div>
+          <div class="geo-item">
+            <span class="geo-label">ZIP Code</span>
+            <span
+              id="geoZip"
+              class="geo-value"
+              >-</span
+            >
+          </div>
+          <div class="geo-item">
+            <span class="geo-label">Coordinates</span>
+            <span
+              id="geoCoords"
+              class="geo-value"
+              >-</span
+            >
+          </div>
+          <div class="geo-item">
+            <span class="geo-label">Timezone</span>
+            <span
+              id="geoTimezone"
+              class="geo-value"
+              >-</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,233 @@
+/* --- Core UI variables Configuration Matrix --- */
+:root {
+  --bg-primary: #090d16;
+  --bg-secondary: #121824;
+  --bg-panel: #1e293b;
+  --border-color: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --color-load: #3b82f6;
+  --color-query: #10b981;
+  --color-clear: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    "Fira Code", Consolas, Monaco, monospace; /* Clean technical vibe */
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.terminal-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.terminal-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.terminal-header p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* --- Core Reusable Dynamic Panel Design --- */
+.panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.panel-header {
+  background-color: #1e293b;
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* --- Real-Time Notification Banner Node Styles --- */
+.banner-content {
+  padding: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.status-idle {
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+.status-running {
+  background-color: rgba(234, 179, 8, 0.15);
+  color: #fef08a;
+  border-left: 4px solid #eab308;
+}
+.status-complete {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #a7f3d0;
+  border-left: 4px solid #10b981;
+}
+
+/* --- Control Buttons Layout Engine --- */
+.button-group {
+  padding: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.1s;
+  color: #ffffff;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Standard Matrix State colors */
+.btn-load {
+  background-color: var(--color-load);
+}
+.btn-query {
+  background-color: var(--color-query);
+}
+.btn-clear {
+  background-color: var(--color-clear);
+}
+
+.btn:disabled {
+  background-color: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.4;
+  transform: none;
+}
+
+/* --- Grid Workspace Panels Engine Layout --- */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+  height: 480px;
+}
+
+/* Scrollable execution log stream component */
+.console-log-stream {
+  padding: 1rem;
+  height: calc(100% - 33px);
+  overflow-y: auto;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  background-color: #0b0f19;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.log-entry {
+  display: block;
+  border-left: 2px solid #475569;
+  padding-left: 0.5rem;
+}
+.log-time {
+  color: #64748b;
+  margin-right: 0.5rem;
+}
+.log-txt-info {
+  color: #93c5fd;
+}
+.log-txt-success {
+  color: #86efac;
+}
+.log-txt-warn {
+  color: #fde047;
+}
+
+/* Query Results Table Wrapper Component */
+.table-scroll-wrapper {
+  padding: 1rem;
+  height: calc(100% - 33px);
+  overflow-y: auto;
+  background-color: #0d121f;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Dynamic Grid Data Presentation Structure */
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.db-table th {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  padding: 0.75rem;
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.db-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #273549;
+  color: #e2e8f0;
+}
+
+.db-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+@media (max-width: 768px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .console-log-stream,
+  .table-scroll-wrapper {
+    height: 260px;
+  }
+}

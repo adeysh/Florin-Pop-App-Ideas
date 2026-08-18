@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Key Value Detector</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="icon">⌨️</div>
+        <h1>Key Value Detector</h1>
+        <p class="subtitle">
+          Press any key on your keyboard to view its JavaScript event properties
+        </p>
+      </header>
+
+      <div
+        id="startPrompt"
+        class="prompt-box"
+      >
+        <p>👇 Press any key to start</p>
+      </div>
+
+      <main
+        id="displayPanel"
+        class="display-panel hidden"
+      >
+        <section
+          class="card primary-card"
+          id="primaryCard"
+        >
+          <div class="display-group">
+            <span class="label">event.key (Value)</span>
+            <div
+              class="value-box"
+              id="keyValueDisplay"
+            >
+              --
+            </div>
+          </div>
+          <div class="display-group">
+            <span class="label">event.code</span>
+            <div
+              class="code-box"
+              id="keyCodeDisplay"
+            >
+              --
+            </div>
+          </div>
+          <div class="display-group">
+            <span class="label">event.keyCode / which</span>
+            <div
+              class="code-box secondary"
+              id="numericKeyCodeDisplay"
+            >
+              --
+            </div>
+          </div>
+        </section>
+
+        <section class="modifiers-section">
+          <h2>Modifier Indicators</h2>
+          <div class="modifiers-grid">
+            <div
+              class="modifier-card"
+              id="mod-alt"
+            >
+              <span class="mod-name">Alt Key</span>
+              <span
+                class="mod-status"
+                id="status-alt"
+                >False</span
+              >
+            </div>
+            <div
+              class="modifier-card"
+              id="mod-ctrl"
+            >
+              <span class="mod-name">Control Key</span>
+              <span
+                class="mod-status"
+                id="status-ctrl"
+                >False</span
+              >
+            </div>
+            <div
+              class="modifier-card"
+              id="mod-meta"
+            >
+              <span class="mod-name">Meta / Win / Cmd</span>
+              <span
+                class="mod-status"
+                id="status-meta"
+                >False</span
+              >
+            </div>
+            <div
+              class="modifier-card"
+              id="mod-shift"
+            >
+              <span class="mod-name">Shift Key</span>
+              <span
+                class="mod-status"
+                id="status-shift"
+                >False</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <footer class="audio-controls">
+          <label
+            for="soundToggle"
+            class="toggle-label"
+          >
+            <input
+              type="checkbox"
+              id="soundToggle"
+              checked
+            />
+            <span>🔊 Play unique tone on keypress (Bonus)</span>
+          </label>
+        </footer>
+      </main>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

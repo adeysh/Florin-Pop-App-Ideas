@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Random Number Generator</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="card">
+      <header class="card-header">
+        <span class="icon">🎲</span>
+        <h1>Random Number Generator</h1>
+        <p>Specify a range and generate custom random numbers.</p>
+      </header>
+
+      <div class="result-box">
+        <span class="result-label">Generated Result</span>
+        <div
+          id="resultValue"
+          class="result-value"
+        >
+          --
+        </div>
+        <button
+          id="copyBtn"
+          class="btn-copy"
+          title="Copy to clipboard"
+        >
+          📋 Copy
+        </button>
+      </div>
+
+      <form
+        id="generatorForm"
+        class="controls-form"
+      >
+        <div class="input-row">
+          <div class="input-group">
+            <label for="minVal">Minimum Value</label>
+            <input
+              type="number"
+              id="minVal"
+              value="1"
+              step="any"
+              placeholder="e.g. -50"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="maxVal">Maximum Value</label>
+            <input
+              type="number"
+              id="maxVal"
+              value="100"
+              step="any"
+              placeholder="e.g. 100"
+            />
+          </div>
+        </div>
+
+        <div class="options-group">
+          <div class="toggle-option">
+            <label class="checkbox-container">
+              <input
+                type="checkbox"
+                id="decimalToggle"
+              />
+              <span class="checkmark"></span>
+              Allow Decimal Numbers
+            </label>
+          </div>
+
+          <div
+            id="precisionGroup"
+            class="input-group precision-group hidden"
+          >
+            <label for="decimalPlaces">Decimal Places</label>
+            <input
+              type="number"
+              id="decimalPlaces"
+              value="2"
+              min="1"
+              max="6"
+            />
+          </div>
+        </div>
+
+        <div
+          id="errorMsg"
+          class="error-msg hidden"
+        ></div>
+
+        <button
+          type="submit"
+          id="generateBtn"
+          class="btn btn-primary"
+        >
+          🎲 Generate Number
+        </button>
+      </form>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

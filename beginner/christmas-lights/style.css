@@ -1,0 +1,301 @@
+/* --- Global Theme & Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+  color: #f3f4f6;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+header h1 {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #ef4444;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-shadow:
+    0 0 20px rgba(239, 68, 68, 0.4),
+    0 0 40px rgba(239, 68, 68, 0.2);
+}
+
+/* --- Layout Architecture --- */
+.main-layout {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+/* --- Premium Controls Panel --- */
+.controls-panel {
+  flex: 1;
+  min-width: 340px;
+  max-width: 380px;
+  background: rgba(31, 41, 55, 0.65);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(75, 85, 99, 0.3);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.5),
+    0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.control-group h3 {
+  color: #34d399;
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-left: 3px solid #10b981;
+  padding-left: 0.75rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+/* Custom Styled Inputs */
+input[type="number"] {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: #111827;
+  border: 1px solid #374151;
+  color: white;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: #10b981;
+}
+
+/* Premium Range Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #374151;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #10b981;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+span[id$="Val"] {
+  align-self: flex-end;
+  font-size: 0.8rem;
+  color: #10b981;
+  font-weight: bold;
+  margin-top: -0.25rem;
+}
+
+/* Buttons */
+.play-btn {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  transition: all 0.2s ease;
+}
+
+.play-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.play-btn.running {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+}
+
+.play-btn.running:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Individual Config Rows */
+.individual-controls-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #111827;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+}
+
+.config-row span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+.config-row input[type="range"] {
+  flex: 1;
+}
+
+/* Custom Round Color Picker */
+.config-row input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+}
+
+.config-row input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.config-row input[type="color"]::-webkit-color-swatch {
+  border: 2px solid #374151;
+  border-radius: 50%;
+}
+
+/* --- The Display Stage --- */
+.stage {
+  flex: 2;
+  background: #070a13;
+  border-radius: 16px;
+  padding: 4.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 550px;
+  border: 1px solid rgba(55, 65, 81, 0.6);
+  box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.8);
+}
+
+.lights-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+  width: 100%;
+}
+
+.light-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: relative;
+}
+
+/* The Festive Twisted Cable String Wire */
+.light-row::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #064e3b,
+    #064e3b 5px,
+    #022c22 5px,
+    #022c22 10px
+  );
+  border-radius: 2px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+/* --- The Bulbs & Metallic Sockets --- */
+.circle {
+  position: relative;
+  border-radius: 50% 50% 45% 45%; /* Makes the bulb slightly tapered at the bottom */
+  z-index: 2;
+  opacity: 0.2;
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    inset 0 -4px 8px rgba(0, 0, 0, 0.5),
+    inset 0 4px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* The Gold/Metallic Bulb Base Plug */
+.circle::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 7px;
+  background: linear-gradient(90deg, #78716c 0%, #a8a29e 50%, #78716c 100%);
+  border-radius: 2px 2px 0 0;
+  border-bottom: 1px solid #444;
+  z-index: 1;
+}
+
+/* Responsive Scaling Layout */
+@media (max-width: 968px) {
+  .main-layout {
+    flex-direction: column;
+  }
+  .controls-panel {
+    max-width: 100%;
+    min-width: 100%;
+  }
+  body {
+    padding: 1rem;
+  }
+}

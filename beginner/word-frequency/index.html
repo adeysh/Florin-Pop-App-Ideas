@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Word Frequency Analyzer</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="card">
+      <header class="card-header">
+        <span class="icon">📊</span>
+        <h1>Word Frequency Analyzer</h1>
+        <p>
+          Analyze text frequency, count word occurrences, and visualize
+          distribution.
+        </p>
+      </header>
+
+      <form
+        id="freqForm"
+        onsubmit="return false;"
+      >
+        <div class="form-group">
+          <div class="label-row">
+            <label for="textInput">Input Text Block</label>
+            <span
+              class="char-counter"
+              id="charCounter"
+              >0 / 2048</span
+            >
+          </div>
+          <textarea
+            id="textInput"
+            rows="6"
+            maxlength="2048"
+            placeholder="Type or paste your text here to analyze (max 2048 characters)..."
+          ></textarea>
+        </div>
+
+        <!-- Action Button -->
+        <button
+          type="button"
+          id="translateBtn"
+          class="btn btn-primary"
+        >
+          Translate & Analyze
+        </button>
+
+        <!-- Status / Validation Banner -->
+        <div
+          id="statusBanner"
+          class="status-banner hidden"
+          role="alert"
+        ></div>
+
+        <!-- Overview Stats (Hidden until calculated) -->
+        <div
+          id="statsRow"
+          class="stats-row hidden"
+        >
+          <div class="stat-card">
+            <span
+              class="stat-value"
+              id="statTotalWords"
+              >0</span
+            >
+            <span class="stat-label">Total Words</span>
+          </div>
+          <div class="stat-card">
+            <span
+              class="stat-value"
+              id="statUniqueWords"
+              >0</span
+            >
+            <span class="stat-label">Unique Words</span>
+          </div>
+          <div class="stat-card">
+            <span
+              class="stat-value"
+              id="statTopWord"
+              >--</span
+            >
+            <span class="stat-label">Most Frequent</span>
+          </div>
+        </div>
+
+        <!-- Frequency Table & Graphical Chart Output -->
+        <div
+          id="outputSection"
+          class="output-section hidden"
+        >
+          <!-- Toggle Tabs between Table and Visual Chart -->
+          <div class="view-toggle">
+            <button
+              type="button"
+              id="tableViewBtn"
+              class="toggle-btn active"
+            >
+              📋 Frequency Table
+            </button>
+            <button
+              type="button"
+              id="chartViewBtn"
+              class="toggle-btn"
+            >
+              📊 Visual Chart
+            </button>
+          </div>
+
+          <!-- Table View -->
+          <div
+            id="tableView"
+            class="view-panel"
+          >
+            <div class="table-container">
+              <table class="freq-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Word</th>
+                    <th class="text-right">Count</th>
+                    <th class="text-right">Share</th>
+                  </tr>
+                </thead>
+                <tbody id="freqTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Chart View (Bonus Feature) -->
+          <div
+            id="chartView"
+            class="view-panel hidden"
+          >
+            <div
+              id="chartContainer"
+              class="chart-container"
+            >
+              <!-- Dynamically populated bars -->
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

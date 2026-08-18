@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Book Finder App</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>📚 Book Finder</h1>
+        <p>Search for books by title, author, or keyword</p>
+      </header>
+
+      <section class="search-section">
+        <form
+          id="search-form"
+          class="search-form"
+        >
+          <div class="input-group">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search by title, author, ISBN..."
+              autocomplete="off"
+              required
+            />
+            <button
+              type="submit"
+              id="search-btn"
+              class="btn"
+            >
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <div
+        id="source-badge"
+        class="source-badge hidden"
+      >
+        <span>Source: </span><strong id="source-name">--</strong>
+      </div>
+
+      <div
+        id="status-container"
+        class="status-container"
+      >
+        <div
+          id="loading-spinner"
+          class="spinner hidden"
+        ></div>
+        <p
+          id="status-message"
+          class="status-message"
+        >
+          Type a query above and hit Search to find books.
+        </p>
+      </div>
+
+      <main>
+        <div
+          id="books-grid"
+          class="books-grid"
+        ></div>
+
+        <div class="load-more-container">
+          <button
+            type="button"
+            id="load-more-btn"
+            class="btn btn-secondary hidden"
+          >
+            Load More Books
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>

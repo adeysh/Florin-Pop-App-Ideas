@@ -1,0 +1,169 @@
+/* --- Root Core Design Language Tokens --- */
+:root {
+  --app-bg: #0f172a;
+  --card-bg: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --secondary-color: #475569;
+  --secondary-hover: #334155;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-card {
+  background-color: var(--card-bg);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.3),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.login-header p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* --- Dynamic Input Engine Infrastructure --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* The core objective variables are declared here with standard light-theme safe fallbacks. 
+  JavaScript directly overrides these properties on the element's style attribute.
+*/
+.dynamic-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  outline: none;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+
+  /* Target CSS Variables (User Stories & Bonus Features) */
+  background-color: var(--input-bg, #ffffff);
+  border: 2px solid var(--input-border, #cbd5e1);
+  font-size: var(--input-font-size, 1rem);
+  font-family: var(--input-font-family, "Segoe UI", sans-serif);
+
+  /* Text color auto-adjusts for contrast readability against white/yellow/red backgrounds */
+  color: #0f172a;
+}
+
+.dynamic-input:focus {
+  /* Dynamic focus ring logic */
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+  border-color: var(--primary-color);
+}
+
+/* --- System Console Feed UI --- */
+.console-box {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.console-box.error {
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+.console-box.success {
+  background-color: rgba(16, 185, 129, 0.15);
+  border: 1px solid #10b981;
+  color: #a7f3d0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Controls Button Interface Layout --- */
+.controls-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: #f8fafc;
+}
+
+.btn-secondary:hover {
+  background-color: var(--secondary-hover);
+}

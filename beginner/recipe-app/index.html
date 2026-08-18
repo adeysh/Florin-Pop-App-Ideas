@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Culinary Companion - Recipe Manager</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="brand">
+          <h2>🍳 Culinary App</h2>
+          <p>Culinary Algorithms & Recipes</p>
+        </div>
+
+        <div class="search-section">
+          <h3>Find New Recipes</h3>
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="e.g. Chicken, Pasta, Tacos..."
+            />
+            <button
+              id="searchBtn"
+              class="btn btn-primary"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button
+            id="tabSaved"
+            class="tab-btn active"
+          >
+            📁 My Recipes (<span id="savedCount">0</span>)
+          </button>
+          <button
+            id="tabResults"
+            class="tab-btn"
+          >
+            🔍 Search Results (<span id="searchCount">0</span>)
+          </button>
+        </div>
+
+        <div
+          id="savedListContainer"
+          class="recipe-list-container"
+        >
+          <ul
+            id="savedRecipeList"
+            class="recipe-list"
+          ></ul>
+        </div>
+
+        <div
+          id="searchResultsContainer"
+          class="recipe-list-container hidden"
+        >
+          <div
+            id="searchMessage"
+            class="info-message"
+          >
+            Enter a meal name above to search online recipes.
+          </div>
+          <ul
+            id="searchRecipeList"
+            class="recipe-list"
+          ></ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div
+          id="emptyState"
+          class="empty-card hidden"
+        >
+          <div class="empty-icon">📖</div>
+          <h2>No Recipe Selected</h2>
+          <p>
+            Select a recipe from the sidebar or search for a meal to display its
+            cooking algorithm.
+          </p>
+        </div>
+
+        <article
+          id="recipeCard"
+          class="recipe-card"
+        >
+          <div class="recipe-hero">
+            <img
+              id="recipeImage"
+              src=""
+              alt="Recipe Photo"
+            />
+            <div class="recipe-hero-overlay">
+              <h1 id="recipeTitle">Recipe Title</h1>
+              <div class="badges">
+                <span
+                  id="badgeMealType"
+                  class="badge badge-meal"
+                  >Lunch</span
+                >
+                <span
+                  id="badgeDifficulty"
+                  class="badge badge-diff"
+                  >Beginner</span
+                >
+                <span
+                  id="badgeServings"
+                  class="badge badge-servings"
+                  >👥 Serves 4</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-body">
+            <div class="recipe-actions">
+              <button
+                id="saveRecipeBtn"
+                class="btn btn-success hidden"
+              >
+                ⭐ Save to My Recipes
+              </button>
+              <span
+                id="savedBadge"
+                class="saved-indicator hidden"
+                >✓ Saved in Local Database</span
+              >
+            </div>
+
+            <div class="recipe-grid">
+              <section class="ingredients-section">
+                <h3>🥬 Ingredients</h3>
+                <ul
+                  id="ingredientsList"
+                  class="ingredients-list"
+                ></ul>
+              </section>
+
+              <section class="instructions-section">
+                <h3>📝 Preparation Steps</h3>
+                <ol
+                  id="instructionsList"
+                  class="instructions-list"
+                ></ol>
+              </section>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
+</html>
